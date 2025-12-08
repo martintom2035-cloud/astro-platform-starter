@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Markdown from '../../components/Markdown.astro';
+
+const description = `
+探索我们精选的产品系列。每一款产品都经过精心设计，为您提供卓越的体验。
+`;
+
+const products = [
+    {
+        id: 1,
+        name: '专业版套餐',
+        description: '适合专业用户的完整解决方案，包含所有高级功能。',
+        price: '¥299',
+        features: ['无限存储空间', '优先客户支持', '高级分析工具', 'API 访问权限']
+    },
+    {
+        id: 2,
+        name: '企业版套餐',
+        description: '为企业量身定制的解决方案，满足大规模部署需求。',
+        price: '¥999',
+        features: ['专属客户经理', '定制化集成', '99.9% SLA 保证', '安全合规认证']
+    },
+    {
+        id: 3,
+        name: '入门版套餐',
+        description: '轻松入门，体验核心功能，适合个人用户和小型团队。',
+        price: '¥99',
+        features: ['5GB 存储空间', '邮件支持', '基础分析', '社区访问']
+    }
+];
+---
+
+<Layout title="产品 - Products">
+    <h1 class="mb-6">我们的产品</h1>
+    <Markdown content={description} class="mb-12 text-lg" />
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => (
+            <div class="flex flex-col p-6 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 transition-colors">
+                <div class="flex-grow">
+                    <h2 class="text-xl font-bold mb-2 text-primary">{product.name}</h2>
+                    <p class="text-3xl font-bold mb-4">{product.price}<span class="text-sm font-normal text-white/70">/月</span></p>
+                    <p class="text-white/80 mb-6">{product.description}</p>
+                    <ul class="space-y-2 mb-6">
+                        {product.features.map((feature) => (
+                            <li class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-white/90">{feature}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <button class="btn btn-lg w-full mt-auto">
+                    立即购买
+                </button>
+            </div>
+        ))}
+    </div>
+
+    <div class="mt-16 p-8 rounded-lg bg-primary/20 border border-primary/30">
+        <h2 class="text-2xl font-bold mb-4">需要定制方案？</h2>
+        <p class="text-white/80 mb-6">
+            我们的团队可以为您提供量身定制的解决方案。联系我们了解更多信息。
+        </p>
+        <a href="mailto:contact@example.com" class="btn btn-lg">
+            联系我们
+        </a>
+    </div>
+</Layout>
