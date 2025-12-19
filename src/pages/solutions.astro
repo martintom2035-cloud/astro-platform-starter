@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Markdown from '../components/Markdown.astro';
+
+const intro = `
+为企业提供全方位的数字化解决方案，帮助您实现业务增长和技术升级。
+`;
+
+const webSolution = `
+## 网站开发解决方案
+
+为企业打造高性能、响应式的现代网站。
+
+- **静态网站生成 (SSG)** - 快速加载，SEO 友好
+- **服务端渲染 (SSR)** - 动态内容，实时数据
+- **混合渲染** - 灵活结合静态与动态优势
+- **全球 CDN 加速** - 内容分发至全球节点
+
+~~~jsx
+// 使用 Astro 构建高性能页面
+export const prerender = true; // 静态生成
+// 或
+export const prerender = false; // 服务端渲染
+~~~
+`;
+
+const edgeSolution = `
+## 边缘计算解决方案
+
+利用边缘函数实现超低延迟的用户体验。
+
+- **地理位置检测** - 根据用户位置提供个性化内容
+- **A/B 测试** - 在边缘实现流量分配
+- **请求重写与重定向** - 智能路由管理
+- **实时数据处理** - 边缘节点即时响应
+
+~~~typescript
+// 边缘函数示例
+export default async (request: Request, context: Context) => {
+  const country = context.geo?.country?.code;
+  // 根据地理位置定制响应
+  return new Response(\`欢迎来自 \${country} 的用户！\`);
+};
+~~~
+`;
+
+const dataSolution = `
+## 数据存储解决方案
+
+灵活可靠的数据存储方案，满足不同场景需求。
+
+- **Netlify Blobs** - 简单的键值对象存储
+- **缓存控制** - 精细化缓存策略
+- **按需重验证** - 智能内容更新
+- **安全性** - 数据加密与访问控制
+`;
+
+const imageSolution = `
+## 图像优化解决方案
+
+自动化图像处理，提升网站性能。
+
+- **自动格式转换** - WebP、AVIF 等现代格式
+- **响应式图像** - 适配不同屏幕尺寸
+- **懒加载支持** - 优化首屏加载速度
+- **CDN 分发** - 全球快速访问
+`;
+
+const contactInfo = `
+## 联系我们
+
+如需了解更多解决方案详情，欢迎与我们联系。我们将根据您的具体需求提供定制化方案。
+`;
+---
+
+<Layout title="解决方案">
+    <div class="flex flex-col gap-12 sm:gap-16">
+        <section>
+            <h1>解决方案</h1>
+            <Markdown content={intro} class="mt-4 text-lg" />
+        </section>
+
+        <section class="p-6 bg-gray-800/50 rounded-lg">
+            <Markdown content={webSolution} />
+        </section>
+
+        <section class="p-6 bg-gray-800/50 rounded-lg">
+            <Markdown content={edgeSolution} />
+        </section>
+
+        <section class="p-6 bg-gray-800/50 rounded-lg">
+            <Markdown content={dataSolution} />
+        </section>
+
+        <section class="p-6 bg-gray-800/50 rounded-lg">
+            <Markdown content={imageSolution} />
+        </section>
+
+        <section>
+            <Markdown content={contactInfo} />
+            <p class="mt-4">
+                <a href="/" class="btn btn-lg sm:min-w-64">返回首页</a>
+            </p>
+        </section>
+    </div>
+</Layout>
